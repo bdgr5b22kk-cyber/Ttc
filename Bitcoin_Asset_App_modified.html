@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bitcoin Asset</title>
+<style>
+:root{--accent:#f7931a;--red:#ef4444;--green:#22c55e;}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{margin:0;background:#f4f6fa}
+.app{max-width:430px;margin:auto;padding:18px;padding-bottom:100px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.name{font-size:28px;font-weight:800}
+.card{background:white;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.asset{background:linear-gradient(135deg,#17181c,#262830);color:#fff;border-radius:28px;padding:24px;margin:16px 0}
+.btc{font-size:34px;color:var(--accent);animation:f 3s infinite}
+@keyframes f{50%{transform:translateY(-6px) rotate(8deg)}}
+.balance{font-size:42px;font-weight:800}
+.btns{display:flex;gap:10px}
+button{flex:1;padding:15px;border:none;border-radius:16px;font-weight:700}
+.primary{background:#111;color:#fff}.secondary{background:#fff}
+.page{animation:slide .35s}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}}
+.row{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 4px 12px rgba(0,0,0,.05);cursor:pointer}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid #ddd;margin:8px 0}
+.error{color:var(--red);font-weight:700}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.success{background:white;padding:30px;border-radius:24px;text-align:center}
+.check{width:80px;height:80px;border-radius:50%;background:var(--green);color:white;font-size:48px;display:flex;align-items:center;justify-content:center;animation:pop .4s}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header"><div><div>Good Morning</div><div class="name">JangJunHo</div></div><div>🔔</div></div>
+
+<div class="asset">
+<div style="display:flex;justify-content:space-between"><div>Total Assets</div><div class="btc">₿</div></div>
+<div class="balance">₩50,623,000</div>
+<div style="color:#8df0b4">▲ +3.24% Today</div>
+</div>
+
+<div class="btns">
+<button class="primary" onclick="openTransferStart()">Transfer</button>
+<button class="secondary" onclick="showPayments()">Payment</button>
+</div>
+
+<div id="content" class="page">
+<div class="card">
+<b>BTC / KRW</b><br>₩154,000,000 <span style="color:green">+2.34%</span>
+</div>
+</div>
+</div>
+
+<script>
+const BALANCE=50623000;
+
+function showPayments(){
+content.innerHTML=`<div class="page">
+<h3>Payment History</h3>
+<div class="row">Aug 10, 2026 03:04 PM<div style="color:green;font-weight:800">+ ₩11,800,000</div></div>
+<div class="row">Jun 04, 2026<div style="color:red;font-weight:800">- ₩25,000,000</div></div>
+<div class="row">May 14, 2026<div style="color:red;font-weight:800">- ₩9,000,000</div></div>
+<div class="row">May 12, 2026<div style="color:red;font-weight:800">- ₩8,400,000</div></div>
+</div>`;
+}
+
+function openTransferStart(){
+content.innerHTML=`<div class="page">
+<h3>Transfer - Step 1</h3>
+<div class="card">
+<input id="acc" placeholder="Account Number">
+<button class="primary" onclick="step2(acc.value)">Continue</button>
+<h4>Frequently Used Accounts</h4>
+<div class="row" onclick="step2('14191047111707')">14191047111707<br>HANA</div>
+<div class="row" onclick="step2('43340201372856')">43340201372856<br>KB</div>
+</div></div>`;
+}
+
+function step2(account){
+content.innerHTML=`<div class="page">
+<h3>Transfer - Step 2</h3>
+<div class="card">
+<div>Account: <b>${account}</b></div>
+<div>Available: ₩50,623,000</div>
+<input id="amt" type="number" placeholder="Amount" oninput="validateAmount()">
+<div id="warn"></div>
+<button id="sendBtn" class="primary" onclick="sendTransfer()">Transfer</button>
+</div></div>`;
+}
+
+function validateAmount(){
+const a=Number(document.getElementById('amt').value||0);
+const w=document.getElementById('warn');
+const b=document.getElementById('sendBtn');
+const i=document.getElementById('amt');
+if(a>BALANCE){
+w.className='error';
+w.innerText='Transfer Amount Exceeded';
+i.style.color='red';
+b.disabled=true;b.style.opacity=.4;
+}else{
+w.innerText='';
+i.style.color='black';
+b.disabled=false;b.style.opacity=1;
+}
+}
+
+function sendTransfer(){
+document.body.insertAdjacentHTML('beforeend',`
+<div class="overlay" id="ov">
+<div class="success">
+<div class="check">✓</div>
+<h2>Transfer Completed</h2>
+</div></div>`);
+setTimeout(()=>document.getElementById('ov').remove(),2200);
+}
+</script>
+</body>
+</html>
